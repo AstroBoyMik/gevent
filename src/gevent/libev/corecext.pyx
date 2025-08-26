@@ -46,12 +46,20 @@ cdef extern from "Python.h":
     int PyException_SetTraceback(PyObject* ex, PyObject* tb) except *
 
 import sys
+# -----------------------------------------------------------------------------
+# Python 3 removed the 'long' type; alias it to 'int' for compatibility.
+# This ensures code referencing 'long' compiles without errors.
+# -----------------------------------------------------------------------------
+if sys.version_info[0] >= 3:
+    try:
+        long
+    except NameError:
+        long = int
 import os
 import traceback
 import signal as signalmodule
 from gevent import getswitchinterval
 from gevent.exceptions import HubDestroyed
-
 
 __all__ = ['get_version',
            'get_header_version',
